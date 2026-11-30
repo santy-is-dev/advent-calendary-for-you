@@ -305,6 +305,9 @@
       if (ok && ok.ok) { hoy = hoyPrueba; modoPrueba = true; }
     }
 
+    // Tester + fecha simulada: ?tester=CLAVE&hoy=2026-12-05 (se registra como tester, sin tocar los datos de ella)
+    if (tester && hoyPrueba && /^\d{4}-\d{2}-\d{2}$/.test(hoyPrueba)) hoy = hoyPrueba;
+
     const r = tester ? null : await api("opened"); // el tester no mezcla su estado con el de ella
     if (r && r.abiertos) {
       Object.entries(r.abiertos).forEach(([d, t]) => { if (!abiertos.has(+d)) abiertos.set(+d, t); });

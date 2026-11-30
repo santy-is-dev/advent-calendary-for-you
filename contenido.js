@@ -29,7 +29,7 @@ const CONFIG = {
    ---------------------------------------------------------- */
 
 const DIAS = {
-  1:  { icono: "💌", titulo: "Empieza diciembre",
+  1:  { icono: "🩷", titulo: "Empieza diciembre",
         mensaje: "\"Te AMO por siempre 🌹 Mi Guisito de Lentejas\" — arranca diciembre con esto, mi amor.",
         fotos: ["media/dia-01/fc287a44ae8.jpg"] },
 
@@ -47,7 +47,7 @@ const DIAS = {
       },
 
   5:  { icono: "🍝", titulo: "Día 5",
-        mensaje: "Noche de fideos, YouTube y estar tranquilos juntos. Qué lindo compartir eso con vos.",
+        mensaje: "Noche de fideos, You y estar tranquilos juntos. Qué lindo compartir eso con vos.",
         fotos: ["media/dia-05/fdcc5a13a71.jpg"] },
 
   6:  { icono: "🎶", titulo: "Un tema para hoy",

@@ -30,11 +30,11 @@ const CONFIG = {
 
 const DIAS = {
   1:  { icono: "💌", titulo: "Empieza diciembre",
-        mensaje: "\"Te AMO por siempre 🤍 Mi Gorrita de Bonchas\" — arranca diciembre con esto, mi amor.",
+        mensaje: "\"Te AMO por siempre 🌹 Mi Guisito de Lentejas\" — arranca diciembre con esto, mi amor.",
         fotos: ["media/dia-01/fc287a44ae8.jpg"] },
 
   2:  { icono: "🎁", titulo: "Día 2",
-        mensaje: "Este abrazo frente a la pared verde es de mis lugares favoritos. Te amo, piu piu.",
+        mensaje: "Este abrazo en la casa de Stefy es de mis recuerdos favoritos.",
         fotos: ["media/dia-02/f4c28da5968.jpg"] },
 
   3:  { icono: "🌭", titulo: "Día 3",
@@ -42,12 +42,12 @@ const DIAS = {
         fotos: ["media/dia-03/ff644cf0352.jpg"] },
 
   4:  { icono: "🐶", titulo: "Día 4",
-        mensaje: "Momentos compartidos y risas que me quedan guardadas. Te quiero muchísimo.",
+        mensaje: "Momentos compartidos y risas que me quedan guardadas, y un futuro que imaginamos juntos. Te quiero muchísimo.",
         fotos: ["media/dia-04/f12e9400a4f.jpg"],
       },
 
   5:  { icono: "🍝", titulo: "Día 5",
-        mensaje: "Noches de fideos, tele y estar tranquilos juntos. Qué lindo compartir eso con vos.",
+        mensaje: "Noche de fideos, YouTube y estar tranquilos juntos. Qué lindo compartir eso con vos.",
         fotos: ["media/dia-05/fdcc5a13a71.jpg"] },
 
   6:  { icono: "🎶", titulo: "Un tema para hoy",
@@ -55,7 +55,7 @@ const DIAS = {
         musica: { titulo: "DOM1NGO", artista: "Milo J", youtube: "WM8Scz4u4eQ" } },
 
   7:  { icono: "🌙", titulo: "Día 7",
-        mensaje: "Gracias por cada momento y por estar. Te extraño un montón.",
+        mensaje: "Gracias por cada momento y por estar. Te extraño un montón, y a él también.",
         fotos: ["media/dia-07/f9476f1f82f.jpg"] },   // PENDIENTE: falta la foto de la mesa de noche
 
   8:  { icono: "🎬", titulo: "Día 8",
@@ -84,7 +84,7 @@ const DIAS = {
         fotos: ["media/dia-13/f59407aa8ec.jpg"] },
 
   14: { icono: "🎞️", titulo: "Día 14",
-        mensaje: "Un pedacito más de nuestra historia para este día.",
+        mensaje: "Un video que subiste por subir, y que para mí significó la vida. Te amo.",
         video: { archivo: "media/dia-14/vbfedfe7e61.mp4" } },
 
   15: { icono: "🕯️", titulo: "Día 15",
@@ -104,7 +104,8 @@ const DIAS = {
         video: { archivo: "media/dia-18/v96130ba0c5.mp4" } },
 
   19: { icono: "🧣", titulo: "Día 19",
-        mensaje: "Qué lindo fue compartir tantas cosas juntos. Te amo, piu piu." },
+        mensaje: "Qué lindo fue compartir tantas cosas juntos. Te amo, piu piu.",
+        fotos: ["media/dia-19/ffda2141694.jpg"] },
 
   20: { icono: "🌟", titulo: "Día 20",
         mensaje: "Ya falta poquito para Navidad y yo sigo queriéndote igual de fuerte." },
@@ -114,15 +115,19 @@ const DIAS = {
         musica: { titulo: "Tu Tonto", artista: "Sosa 66s", youtube: "CnSGdMMp3sI" } },
 
   22: { icono: "📺", titulo: "Día 22",
-        mensaje: "Gracias por las charlas, las series y cada ratito juntos." },
+        mensaje: "En mi mesa sigue estando tu silla.",
+        fotos: ["media/dia-22/f0c5d880eab.jpg"] },
 
   23: { icono: "🫶", titulo: "Día 23",
-        mensaje: "Te extraño un montón, mi amor." },
+        mensaje: "Te extraño un montón, mi amor.",
+        fotos: ["media/dia-23/f03fa755bad.jpg"] },
 
   24: { icono: "🎄", titulo: "Nochebuena",
-        mensaje: "Ya es Nochebuena. Te deseo lo mejor hoy y siempre." },
+        mensaje: "Ya es Nochebuena. Te deseo lo mejor hoy y siempre.",
+        fotos: ["media/dia-24/fed00b998c5.jpg", "media/dia-24/fb7cac7ded4.jpg"] },
 
   25: { icono: "🎅", titulo: "Feliz Navidad",
         carta: true,
-        mensaje: "¡Feliz Navidad, mi piu piu, mi guisito de lentejas! Te amo, te quiero y te extraño con todo el alma. Gracias por todos los momentos lindos, por las noches, las fotos, los abrazos, las caricias y por cada vez que compartiste conmigo. Sé que me mandé errores, y te pido perdón de corazón, pero mi amor por vos es sincero y de verdad. Le sigo pidiendo a Dios que te cuide y te dé paz siempre. ¡Feliz Navidad! Nunca te olvides de cuánto te amé y te amo." },
+        mensaje: "¡Feliz Navidad, mi piu piu, mi guisito de lentejas! Te amo, te quiero y te extraño con todo el alma. Gracias por todos los momentos lindos, por las noches, las fotos, los abrazos, las caricias y por cada vez que compartiste conmigo. Sé que me mandé errores, y te pido perdón de corazón, pero mi amor por vos es sincero y de verdad. Le sigo pidiendo a Dios que te cuide y te dé paz siempre. ¡Feliz Navidad! Nunca te olvides de cuánto te amé y te amo.",
+        fotos: ["media/dia-25/f0eeb898a79.jpg"] },
 };

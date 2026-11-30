@@ -43,7 +43,7 @@ const DIAS = {
 
   4:  { icono: "🐶", titulo: "Día 4",
         mensaje: "Momentos compartidos y risas que me quedan guardadas. Te quiero muchísimo.",
-        // PENDIENTE: foto de grupo con los chicos y el perro (falta confirmar si se publica)
+        fotos: ["media/dia-04/f12e9400a4f.jpg"],
       },
 
   5:  { icono: "🍝", titulo: "Día 5",
@@ -95,8 +95,8 @@ const DIAS = {
         mensaje: "Cada detalle suma. Gracias por todo lo que compartimos.",
         fotos: ["media/dia-16/f167f1887ec.jpg"] },   // PENDIENTE: falta una foto más
 
-  17: { icono: "🎧", titulo: "Escuchala tranquilo",
-        mensaje: "Escuchala tranquilo hoy. Te pienso siempre.",
+  17: { icono: "🎧", titulo: "Escuchala tranquila",
+        mensaje: "Escuchala tranquila hoy. Te pienso siempre.",
         musica: { titulo: "DE QUÉ ME SIRVE?", artista: "GZ", buscar: "DE QUE ME SIRVE GZ" } },
 
   18: { icono: "🎥", titulo: "Día 18",

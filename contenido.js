@@ -14,7 +14,7 @@ const CONFIG = {
   // URL de tu Google Apps Script (ver README, paso 3).
   // Si la dejás vacía el calendario funciona igual, pero SIN registro de aperturas
   // y usando la fecha del dispositivo.
-  scriptUrl: "",
+  scriptUrl: "https://script.google.com/macros/s/AKfycbx5iMGUmRTO4Ka9bJrALaNhYD7Rg2jPp-tsw5xrSIIvaQJheauja4xboFl3BSAB5fFdFQ/exec",
 
   mezclarPuertas: false,             // true = las puertas aparecen en orden aleatorio (fijo)
 };

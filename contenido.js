@@ -29,8 +29,8 @@ const CONFIG = {
    ---------------------------------------------------------- */
 
 const DIAS = {
-  1:  { icono: "🩷", titulo: "Empieza diciembre",
-        mensaje: "Te amo por siempre mi guisito de lentejas",
+  1:  { icono: "💗", titulo: "Empieza diciembre",
+        mensaje: "Te amo por siempre, mi guisito de lentejas.",
         fotos: ["media/dia-01/fc287a44ae8.jpg"] },
 
   2:  { icono: "🎁", titulo: "Día 2",

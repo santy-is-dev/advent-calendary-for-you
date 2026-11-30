@@ -59,7 +59,7 @@ function doGet(e) {
     case 'track': {
       const evento = String(p.evento || '');
       const dia = parseInt(p.dia, 10) || 0;
-      if (EVENTOS.indexOf(evento) === -1 || dia < 0 || dia > 24) return salida_({ ok: false });
+      if (EVENTOS.indexOf(evento) === -1 || dia < 0 || dia > 25) return salida_({ ok: false });
       const lock = LockService.getScriptLock();
       lock.waitLock(10000);
       try {

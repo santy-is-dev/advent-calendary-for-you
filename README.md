@@ -1,6 +1,6 @@
 # Calendario de Adviento (GitHub Pages)
 
-Calendario del 1 al 24 de diciembre. Cada puerta se desbloquea en su fecha y puede tener texto, fotos, música y video.
+Calendario del 1 al 25 de diciembre. Cada puerta se desbloquea en su fecha y puede tener texto, fotos, música y video.
 Un panel privado (`admin.html`) te muestra qué días abrió la persona y cuándo.
 
 ```

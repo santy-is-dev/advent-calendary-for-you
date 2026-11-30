@@ -63,7 +63,7 @@
 
   /* ---------- Orden de puertas ---------- */
   function ordenPuertas() {
-    const orden = Array.from({ length: 24 }, (_, i) => i + 1);
+    const orden = Array.from({ length: 25 }, (_, i) => i + 1);
     if (!CONFIG.mezclarPuertas) return orden;
     let s = CONFIG.anio; // mezcla determinista: siempre el mismo orden
     const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -78,15 +78,16 @@
   function pintarTextos() {
     document.title = CONFIG.titulo;
     $("#titulo").textContent = CONFIG.titulo;
-    $("#para").textContent = CONFIG.para || "";
+    $("#etiqueta").textContent = CONFIG.etiqueta || "";
+    $("#lema").textContent = CONFIG.lema || "";
     $("#intro").textContent = CONFIG.intro || "";
-    $("#cierre").textContent = [CONFIG.cierre, CONFIG.de].filter(Boolean).join(" · ");
+    $("#cierre").textContent = CONFIG.cierre || "";
     $("#avisoPrueba").hidden = !modoPrueba;
 
     const cuenta = $("#cuenta");
     const falta = diasEntre(hoy, fechaDia(1));
     if (falta > 0) cuenta.textContent = falta === 1 ? "Mañana se abre la primera puerta" : `Faltan ${falta} días para abrir la primera puerta`;
-    else if (hoy <= fechaDia(24)) cuenta.textContent = `Hoy toca el día ${+hoy.slice(8)}`;
+    else if (hoy <= fechaDia(25)) cuenta.textContent = `Hoy toca el día ${+hoy.slice(8)}`;
     else cuenta.textContent = "";
   }
 
@@ -97,10 +98,10 @@
       const b = document.createElement("button");
       const cfg = DIAS[d] || {};
       const libre = desbloqueado(d);
-      b.className = "puerta" + (abiertos.has(d) ? " abierta" : "") + (!libre ? " bloqueada" : "") + (hoy === fechaDia(d) ? " hoy" : "");
+      b.className = "puerta f" + (((d - 1) % 6) + 1) + (abiertos.has(d) ? " abierta" : "") + (!libre ? " bloqueada" : "") + (hoy === fechaDia(d) ? " hoy" : "");
       b.dataset.dia = d;
       b.setAttribute("aria-label", `Día ${d}` + (!libre ? " (todavía bloqueado)" : abiertos.has(d) ? " (abierto)" : ""));
-      b.innerHTML = `<div class="fondo">${cfg.icono || "🎁"}</div><div class="hoja"><span class="num">${d}</span>${!libre ? '<span class="candado">🔒</span>' : ""}</div>`;
+      b.innerHTML = `<div class="fondo">${cfg.icono || "🎁"}</div><div class="fig"><span class="ico">${!libre ? "🔒" : "✦"}</span><span class="num">${String(d).padStart(2, "0")}</span><span class="mes">Diciembre</span></div>`;
       b.addEventListener("click", () => clickPuerta(d, b));
       g.appendChild(b);
     });
@@ -139,8 +140,8 @@
     return e;
   }
 
-  function bloqueMensaje(texto) {
-    const w = el("div", "mensaje");
+  function bloqueMensaje(texto, carta) {
+    const w = el("div", "mensaje" + (carta ? " carta" : ""));
     String(texto).split(/\n{2,}/).forEach((par) => {
       const p = el("p");
       par.split("\n").forEach((l, i) => { if (i) p.appendChild(document.createElement("br")); p.appendChild(document.createTextNode(l)); });
@@ -187,6 +188,13 @@
       const v = el("div", "video");
       v.appendChild(iframe(`https://www.youtube-nocookie.com/embed/${m.youtube}?rel=0`));
       c.appendChild(v);
+    } else if (m.buscar) {
+      if (m.titulo) c.appendChild(el("div", "tit", m.titulo));
+      if (m.artista) c.appendChild(el("div", "art", m.artista));
+      const a = el("a", "boton", "▶ Escuchar en YouTube");
+      a.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(m.buscar);
+      a.target = "_blank"; a.rel = "noopener";
+      c.appendChild(a);
     }
     w.appendChild(c);
     return w;
@@ -199,6 +207,7 @@
     if (v.archivo) {
       const vid = document.createElement("video");
       vid.controls = true; vid.playsInline = true; vid.preload = "metadata"; vid.src = v.archivo;
+      vid.addEventListener("loadedmetadata", () => { if (vid.videoHeight > vid.videoWidth) c.classList.add("vertical"); });
       c.appendChild(vid);
     } else if (v.youtube) {
       c.appendChild(iframe(`https://www.youtube-nocookie.com/embed/${v.youtube}?rel=0`));
@@ -213,7 +222,7 @@
     $("#modalTitulo").textContent = cfg.titulo || `Día ${d}`;
     const cuerpo = $("#modalCuerpo");
     cuerpo.innerHTML = "";
-    if (cfg.mensaje) cuerpo.appendChild(bloqueMensaje(cfg.mensaje));
+    if (cfg.mensaje) cuerpo.appendChild(bloqueMensaje(cfg.mensaje, cfg.carta));
     if (cfg.fotos && cfg.fotos.length) cuerpo.appendChild(bloqueFotos(cfg.fotos));
     if (cfg.musica) cuerpo.appendChild(bloqueMusica(cfg.musica));
     if (cfg.video) cuerpo.appendChild(bloqueVideo(cfg.video));

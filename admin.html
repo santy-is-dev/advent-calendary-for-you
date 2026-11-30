@@ -97,11 +97,11 @@
     });
     const n = Object.keys(primera).length;
     $("#resumen").innerHTML =
-      `<div class="dato"><b>${n} de 24</b><span>días abiertos</span></div>` +
+      `<div class="dato"><b>${n} de 25</b><span>días abiertos</span></div>` +
       `<div class="dato"><b>${visitas}</b><span>entradas al calendario</span></div>` +
       `<div class="dato"><b style="font-size:1rem">${ultimaVisita}</b><span>última entrada</span></div>`;
 
-    $("#dias").innerHTML = Array.from({ length: 24 }, (_, i) => i + 1).map((d) =>
+    $("#dias").innerHTML = Array.from({ length: 25 }, (_, i) => i + 1).map((d) =>
       primera[d]
         ? `<div class="d si"><div class="n">${d} ✓</div><div class="e">Abierto<br>${primera[d]}</div></div>`
         : `<div class="d"><div class="n">${d}</div><div class="e">Sin abrir</div></div>`).join("");

@@ -47,12 +47,12 @@ function doGet(e) {
       return salida_({ hoy: a.slice(0, 10), ahora: a });
     }
     case 'check':
-      return salida_({ ok: p.key === CLAVE });
+      return salida_({ ok: p.key === CLAVE, v: 2 });
 
     case 'opened': { // solo días abiertos (sin datos sensibles)
       const abiertos = {};
       filas_().forEach(f => {
-        if (f.evento === 'abrio' && !abiertos[f.dia]) abiertos[f.dia] = f.fecha;
+        if (f.dispositivo !== 'tester' && f.evento === 'abrio' && !abiertos[f.dia]) abiertos[f.dia] = f.fecha;
       });
       return salida_({ abiertos: abiertos });
     }
@@ -60,12 +60,15 @@ function doGet(e) {
       const evento = String(p.evento || '');
       const dia = parseInt(p.dia, 10) || 0;
       if (EVENTOS.indexOf(evento) === -1 || dia < 0 || dia > 25) return salida_({ ok: false });
+      const esTester = p.tester === '1';
+      if (esTester && p.key !== CLAVE) return salida_({ ok: false });
       const lock = LockService.getScriptLock();
       lock.waitLock(10000);
       try {
-        const yaAbierto = evento === 'abrio' && filas_().some(f => f.evento === 'abrio' && f.dia === dia);
-        hoja_().appendRow([ahora_(), evento, dia, (p.ua === 'móvil' || p.ua === 'computadora') ? p.ua : 'otro']);
-        if (evento === 'abrio' && !yaAbierto && EMAIL_AVISO) {
+        const yaAbierto = evento === 'abrio' && filas_().some(f => f.dispositivo !== 'tester' && f.evento === 'abrio' && f.dia === dia);
+        const disp = esTester ? 'tester' : ((p.ua === 'móvil' || p.ua === 'computadora') ? p.ua : 'otro');
+        hoja_().appendRow([ahora_(), evento, dia, disp]);
+        if (!esTester && evento === 'abrio' && !yaAbierto && EMAIL_AVISO) {
           MailApp.sendEmail(EMAIL_AVISO, 'Calendario de Adviento: abrió el día ' + dia,
             'Abrió el día ' + dia + ' el ' + ahora_() + '.');
         }

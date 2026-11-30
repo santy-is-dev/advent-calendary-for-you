@@ -59,6 +59,10 @@
       <a class="btn" id="linkPrueba" target="_blank" rel="noopener">Abrir prueba</a>
     </div>
 
+    <h2>Abrir el calendario como tester</h2>
+    <p class="sub">Para probar el registro de verdad sin ensuciar los datos de ella: tus aperturas se anotan aparte (como "tester") y no cuentan. El dispositivo recuerda el modo; para salir, agregá <code>?tester=off</code>.</p>
+    <div class="fila"><a class="btn" id="linkTester" target="_blank" rel="noopener">Abrir como tester</a></div>
+
     <h2>Últimos movimientos</h2>
     <table>
       <thead><tr><th>Fecha y hora</th><th>Qué pasó</th><th>Día</th><th>Dispositivo</th></tr></thead>
@@ -91,6 +95,7 @@
     $("#login").hidden = true; $("#panel").hidden = false;
     const primera = {}, ultima = {}; let visitas = 0, ultimaVisita = "—";
     filas.forEach((f) => {
+      if (f.dispositivo === "tester") return; // tus pruebas no cuentan
       if (f.evento === "abrio" && !primera[f.dia]) primera[f.dia] = f.fecha;
       if (f.evento === "abrio" || f.evento === "reabrio") ultima[f.dia] = f.fecha;
       if (f.evento === "visita") { visitas++; ultimaVisita = f.fecha; }
@@ -108,7 +113,7 @@
 
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     $("#log").innerHTML = filas.slice(-80).reverse().map((f) =>
-      `<tr><td>${esc(f.fecha)}</td><td>${esc(txt[f.evento] || f.evento)}</td><td>${esc(f.dia || "—")}</td><td>${esc(f.dispositivo || "")}</td></tr>`).join("");
+      `<tr><td>${esc(f.fecha)}</td><td>${esc(txt[f.evento] || f.evento)}</td><td>${esc(f.dia || "—")}</td><td>${f.dispositivo === "tester" ? "tester (prueba)" : esc(f.dispositivo || "")}</td></tr>`).join("");
   }
 
   $("#login").addEventListener("submit", (e) => { e.preventDefault(); clave = $("#clave").value; cargar(); });
@@ -116,6 +121,7 @@
   const link = () => { $("#linkPrueba").href = `index.html?hoy=${$("#fechaPrueba").value}&k=${encodeURIComponent(clave)}`; };
   $("#fechaPrueba").addEventListener("input", link);
   $("#linkPrueba").addEventListener("click", link);
+  $("#linkTester").addEventListener("click", () => { $("#linkTester").href = `index.html?tester=${encodeURIComponent(clave)}`; });
 
   if (clave) cargar();
 })();

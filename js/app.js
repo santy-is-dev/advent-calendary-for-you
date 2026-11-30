@@ -4,7 +4,10 @@
   const pad = (n) => String(n).padStart(2, "0");
   const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
   const params = new URLSearchParams(location.search);
-  const LS_KEY = "adviento-" + CONFIG.anio;
+  const LS_BASE = "adviento-" + CONFIG.anio;
+  const LS_TESTER = "adviento-tester-clave";
+  let LS_KEY = LS_BASE;
+  let tester = false, testerClave = "", testerSeguro = false, claveMala = false;
 
   const abiertos = new Map(); // dia -> fecha de apertura
   let hoy = null;             // "YYYY-MM-DD"
@@ -29,8 +32,10 @@
   }
 
   function registrar(evento, dia = 0) {
-    if (modoPrueba || !CONFIG.scriptUrl) return;
+    if (modoPrueba || claveMala || !CONFIG.scriptUrl) return;
+    if (tester && !testerSeguro) return; // si el servidor es viejo, mejor no registrar nada
     const u = new URL(CONFIG.scriptUrl);
+    if (tester) { u.searchParams.set("tester", "1"); u.searchParams.set("key", testerClave); }
     u.searchParams.set("action", "track");
     u.searchParams.set("evento", evento);
     u.searchParams.set("dia", dia);
@@ -82,7 +87,10 @@
     $("#lema").textContent = CONFIG.lema || "";
     $("#intro").textContent = CONFIG.intro || "";
     $("#cierre").textContent = CONFIG.cierre || "";
-    $("#avisoPrueba").hidden = !modoPrueba;
+    const av = $("#avisoPrueba");
+    av.hidden = !(modoPrueba || tester || claveMala);
+    if (claveMala) av.textContent = "Clave de tester incorrecta: no se registra nada";
+    if (tester) av.textContent = testerSeguro ? "Modo tester: tus aperturas se registran aparte" : "Modo tester SIN registro: actualizá el código de Apps Script";
 
     const cuenta = $("#cuenta");
     const falta = diasEntre(hoy, fechaDia(1));
@@ -268,6 +276,22 @@
   /* ---------- Inicio ---------- */
   async function iniciar() {
     nieve();
+    // Modo tester: index.html?tester=TU_CLAVE  (se recuerda en este dispositivo; ?tester=off lo desactiva)
+    const tParam = params.get("tester");
+    try {
+      if (tParam === "off") localStorage.removeItem(LS_TESTER);
+      else testerClave = tParam || localStorage.getItem(LS_TESTER) || "";
+    } catch (e) { testerClave = tParam && tParam !== "off" ? tParam : ""; }
+    if (testerClave) {
+      const c = await api("check", { key: testerClave });
+      if (c && c.ok) {
+        tester = true; testerSeguro = (c.v || 0) >= 2; LS_KEY = LS_BASE + "-tester";
+        try { localStorage.setItem(LS_TESTER, testerClave); } catch (e) {}
+      } else {
+        try { localStorage.removeItem(LS_TESTER); } catch (e) {}
+        if (tParam) claveMala = true; // clave mal escrita: mejor no registrar nada que contar como ella
+      }
+    }
     cargarLocal();
     hoy = fechaLocal();
 
@@ -281,7 +305,7 @@
       if (ok && ok.ok) { hoy = hoyPrueba; modoPrueba = true; }
     }
 
-    const r = await api("opened");
+    const r = tester ? null : await api("opened"); // el tester no mezcla su estado con el de ella
     if (r && r.abiertos) {
       Object.entries(r.abiertos).forEach(([d, t]) => { if (!abiertos.has(+d)) abiertos.set(+d, t); });
       guardarLocal();

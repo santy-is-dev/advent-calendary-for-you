@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel · Calendario de Adviento</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --oro:#e9c46a; --verde:#4cc38a; --gris:#9fb3b3; --fondo:#0c2230; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:"Poppins",system-ui,sans-serif; background:var(--fondo); color:#fbf3e4; padding:24px 16px 60px; }
+    .wrap { max-width:900px; margin:0 auto; }
+    h1 { font-size:1.4rem; font-weight:600; margin-bottom:4px; }
+    h2 { font-size:.8rem; letter-spacing:.16em; text-transform:uppercase; color:var(--oro); margin:28px 0 12px; font-weight:500; }
+    .sub { color:var(--gris); font-size:.85rem; }
+    form, .fila { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+    input { flex:1; min-width:180px; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.06); color:inherit; font:inherit; }
+    button, .btn { padding:10px 16px; border-radius:10px; border:0; background:var(--oro); color:#1b1b1b; font:inherit; font-weight:500; cursor:pointer; text-decoration:none; display:inline-block; }
+    .error { color:#ff8b8b; margin-top:10px; font-size:.9rem; }
+    .resumen { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+    .dato { background:rgba(255,255,255,.06); border-radius:14px; padding:14px; }
+    .dato b { display:block; font-size:1.5rem; font-weight:600; }
+    .dato span { font-size:.76rem; color:var(--gris); }
+    .dias { display:grid; grid-template-columns:repeat(auto-fill,minmax(112px,1fr)); gap:8px; }
+    .d { border-radius:12px; padding:10px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); }
+    .d.si { background:rgba(76,195,138,.14); border-color:rgba(76,195,138,.5); }
+    .d .n { font-weight:600; font-size:1.05rem; }
+    .d .e { font-size:.7rem; color:var(--gris); margin-top:2px; line-height:1.35; }
+    .d.si .e { color:#bfeede; }
+    table { width:100%; border-collapse:collapse; font-size:.82rem; }
+    th, td { text-align:left; padding:8px 6px; border-bottom:1px solid rgba(255,255,255,.08); }
+    th { color:var(--gris); font-weight:400; }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Panel del calendario</h1>
+  <p class="sub">Qué días abrió y cuándo. Solo se ve con tu clave.</p>
+
+  <form id="login">
+    <input id="clave" type="password" placeholder="Tu clave (la de Code.gs)" autocomplete="current-password" required>
+    <button>Entrar</button>
+  </form>
+  <p class="error" id="error"></p>
+
+  <div id="panel" hidden>
+    <h2>Resumen</h2>
+    <div class="resumen" id="resumen"></div>
+
+    <h2>Días</h2>
+    <div class="dias" id="dias"></div>
+
+    <h2>Probar el calendario como si fuera otra fecha</h2>
+    <p class="sub">Abre el calendario simulando una fecha. En este modo no se registra nada.</p>
+    <div class="fila">
+      <input type="date" id="fechaPrueba">
+      <a class="btn" id="linkPrueba" target="_blank" rel="noopener">Abrir prueba</a>
+    </div>
+
+    <h2>Últimos movimientos</h2>
+    <table>
+      <thead><tr><th>Fecha y hora</th><th>Qué pasó</th><th>Día</th><th>Dispositivo</th></tr></thead>
+      <tbody id="log"></tbody>
+    </table>
+  </div>
+</div>
+
+<script src="contenido.js"></script>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const txt = { visita: "Entró al calendario", abrio: "Abrió una puerta", reabrio: "Volvió a ver un día" };
+  let clave = sessionStorage.getItem("adviento-clave") || "";
+
+  async function cargar() {
+    $("#error").textContent = "";
+    if (!CONFIG.scriptUrl) { $("#error").textContent = "Falta configurar scriptUrl en contenido.js"; return; }
+    try {
+      const u = new URL(CONFIG.scriptUrl);
+      u.searchParams.set("action", "log"); u.searchParams.set("key", clave);
+      const d = await (await fetch(u, { cache: "no-store" })).json();
+      if (d.error) { sessionStorage.removeItem("adviento-clave"); $("#error").textContent = "Clave incorrecta."; return; }
+      sessionStorage.setItem("adviento-clave", clave);
+      pintar(d.filas);
+    } catch (e) { $("#error").textContent = "No pude conectar con el registro. Revisá scriptUrl."; }
+  }
+
+  function pintar(filas) {
+    $("#login").hidden = true; $("#panel").hidden = false;
+    const primera = {}, ultima = {}; let visitas = 0, ultimaVisita = "—";
+    filas.forEach((f) => {
+      if (f.evento === "abrio" && !primera[f.dia]) primera[f.dia] = f.fecha;
+      if (f.evento === "abrio" || f.evento === "reabrio") ultima[f.dia] = f.fecha;
+      if (f.evento === "visita") { visitas++; ultimaVisita = f.fecha; }
+    });
+    const n = Object.keys(primera).length;
+    $("#resumen").innerHTML =
+      `<div class="dato"><b>${n} de 24</b><span>días abiertos</span></div>` +
+      `<div class="dato"><b>${visitas}</b><span>entradas al calendario</span></div>` +
+      `<div class="dato"><b style="font-size:1rem">${ultimaVisita}</b><span>última entrada</span></div>`;
+
+    $("#dias").innerHTML = Array.from({ length: 24 }, (_, i) => i + 1).map((d) =>
+      primera[d]
+        ? `<div class="d si"><div class="n">${d} ✓</div><div class="e">Abierto<br>${primera[d]}</div></div>`
+        : `<div class="d"><div class="n">${d}</div><div class="e">Sin abrir</div></div>`).join("");
+
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    $("#log").innerHTML = filas.slice(-80).reverse().map((f) =>
+      `<tr><td>${esc(f.fecha)}</td><td>${esc(txt[f.evento] || f.evento)}</td><td>${esc(f.dia || "—")}</td><td>${esc(f.dispositivo || "")}</td></tr>`).join("");
+  }
+
+  $("#login").addEventListener("submit", (e) => { e.preventDefault(); clave = $("#clave").value; cargar(); });
+  $("#fechaPrueba").value = `${CONFIG.anio}-12-10`;
+  const link = () => { $("#linkPrueba").href = `index.html?hoy=${$("#fechaPrueba").value}&k=${encodeURIComponent(clave)}`; };
+  $("#fechaPrueba").addEventListener("input", link);
+  $("#linkPrueba").addEventListener("click", link);
+
+  if (clave) cargar();
+})();
+</script>
+</body>
+</html>

@@ -52,7 +52,7 @@ const DIAS = {
 
   6:  { icono: "🎶", titulo: "Un tema para hoy",
         mensaje: "Un tema para acompañar el día, guisito de lentejas.",
-        musica: { titulo: "DOM1NGO", artista: "Milo J", buscar: "DOM1NGO Milo J" } },
+        musica: { titulo: "DOM1NGO", artista: "Milo J", youtube: "WM8Scz4u4eQ" } },
 
   7:  { icono: "🌙", titulo: "Día 7",
         mensaje: "Gracias por cada momento y por estar. Te extraño un montón.",
@@ -77,7 +77,7 @@ const DIAS = {
 
   12: { icono: "🎵", titulo: "Otro tema",
         mensaje: "Otro tema para sumar al calendario. Te quiero mucho.",
-        musica: { titulo: "UNA BALA", artista: "Milo J ft. Peso Pluma", buscar: "UNA BALA Milo J Peso Pluma" } },
+        musica: { titulo: "UNA BALA", artista: "Milo J ft. Peso Pluma", youtube: "-KK0gXX36J0" } },
 
   13: { icono: "🌸", titulo: "Día 13",
         mensaje: "Esa mirada y esa sonrisa. Me encanta recordarte así.",
@@ -97,7 +97,7 @@ const DIAS = {
 
   17: { icono: "🎧", titulo: "Escuchala tranquila",
         mensaje: "Escuchala tranquila hoy. Te pienso siempre.",
-        musica: { titulo: "DE QUÉ ME SIRVE?", artista: "GZ", buscar: "DE QUE ME SIRVE GZ" } },
+        musica: { titulo: "DE QUÉ ME SIRVE?", artista: "GZ", youtube: "CnHPRdv-wy4" } },
 
   18: { icono: "🎥", titulo: "Día 18",
         mensaje: "Otro recuerdo en movimiento para cerrar la semana.",
@@ -111,7 +111,7 @@ const DIAS = {
 
   21: { icono: "🎶", titulo: "Un tema más",
         mensaje: "Un tema más para el recorrido de diciembre.",
-        musica: { titulo: "Tu Tonto", artista: "Sosa 66s", buscar: "Tu Tonto Sosa 66s" } },
+        musica: { titulo: "Tu Tonto", artista: "Sosa 66s", youtube: "CnSGdMMp3sI" } },
 
   22: { icono: "📺", titulo: "Día 22",
         mensaje: "Gracias por las charlas, las series y cada ratito juntos." },
